@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Movies | Online Ticket Booking</title>
+    <style>
+        /* Reset some default browser styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background-color: #282c34;
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2rem;
+        }
+
+        nav {
+            background-color: #444;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 1rem;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ff9800;
+        }
+
+        /* Movie Section */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 1.5rem;
+            background-color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .movies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: space-between;
+        }
+
+        .movie-card {
+            background-color: white;
+            border: 1px solid #ddd;
+            width: 30%;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+
+        .movie-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .movie-card img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .movie-card h3 {
+            font-size: 1.5rem;
+            padding: 0.5rem 1rem;
+        }
+
+        .movie-card p {
+            padding: 0 1rem;
+            font-size: 1rem;
+            color: #666;
+        }
+
+        .movie-card button {
+            padding: 0.8rem 1.5rem;
+            margin: 1rem;
+            background-color: #ff9800;
+            border: none;
+            color: white;
+            cursor: pointer;
+            width: 90%;
+            text-align: center;
+            transition: background-color 0.3s;
+        }
+
+        .movie-card button:hover {
+            background-color: #e68900;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #282c34;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            margin-top: 2rem;
+        }
+
+        footer p {
+            font-size: 1rem;
+        }
+
+        /* Media Queries */
+        @media (max-width: 768px) {
+            .movie-card {
+                width: 45%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .movie-card {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Book Movie Tickets</h1>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="movies.html">Movies</a>
+        <a href="travel.html">Travel</a>
+        <a href="concert.html">Concerts</a>
+        <a href="login.html">Login</a>
+    </nav>
+
+    <div class="container">
+        <h2>Available Movies</h2>
+        <div class="movies">
+            <!-- Movie 1 -->
+            <div class="movie-card">
+                <img src="https://www.nowrunning.com/content/movie/2022/ntr-3-25643/bg4_devara.jpg" alt="Movie 1">
+                <h3>DEVARA PART-1</h3>
+                <p>Watch the thrilling adventure of [Movie 1] with state-of-the-art visual effects.</p>
+                <button onclick="selectMovie('DEVARA PART-1')">Book Now</button>
+            </div>
+            <!-- Movie 2 -->
+            <div class="movie-card">
+                <img src="https://www.dishadaily.com/h-upload/2024/08/30/365999-saripada.webp" alt="Movie 2">
+                <h3>SAARIPODA SAANIVARAM</h3>
+                <p>Enjoy the romantic comedy of the year with an all-star cast.</p>
+                <button onclick="selectMovie('SAARIPODA SAANIVARAM')">Book Now</button>
+            </div>
+            <!-- Movie 3 -->
+            <div class="movie-card">
+                <img src="https://neplych.com/wp-content/uploads/2024/03/OG-Movie-Photo-9.jpg" alt="Movie 3">
+                <h3>OG</h3>
+                <p>A heartwarming story of love and friendship that will leave you in tears.</p>
+                <button onclick="selectMovie('OG')">Book Now</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function selectMovie(movieName) {
+            localStorage.setItem("selectedMovie", movieName);
+            window.location.href = "movieticket.html";
+        }
+    </script>
+
+</body>
+
+</html>

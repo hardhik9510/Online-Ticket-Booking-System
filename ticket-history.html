@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket History</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            text-align: center;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+        }
+        .card {
+            background: white;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .details {
+            text-align: left;
+        }
+        .cancel-btn {
+            background: red;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .cancel-btn:hover {
+            background: darkred;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Your Ticket History</h1>
+        <div id="historyContainer"></div>
+    </div>
+
+    <script>
+        function fetchTickets() {
+            fetch("http://localhost:5000/ticket-history")
+            .then(response => response.json())
+            .then(bookings => {
+                const container = document.getElementById("historyContainer");
+                container.innerHTML = "";
+                bookings.forEach(booking => {
+                    const card = document.createElement("div");
+                    card.classList.add("card");
+                    card.innerHTML = `
+                        <div class="details">
+                            <p><strong>Movie:</strong> ${booking.movieName}</p>
+                            <p><strong>Date:</strong> ${booking.date}</p>
+                            <p><strong>Seats:</strong> ${booking.seats.join(", ")}</p>
+                            <p><strong>Amount:</strong> $${booking.amount}</p>
+                        </div>
+                        <button class="cancel-btn" onclick="cancelBooking('${booking.id}')">Cancel</button>
+                    `;
+                    container.appendChild(card);
+                });
+            })
+            .catch(error => console.error("Error fetching tickets:", error));
+        }
+
+        function cancelBooking(id) {
+            fetch(`http://localhost:5000/cancel-booking/${id}`, {
+                method: "DELETE",
+                headers: { "Content-Type": "application/json" }
+            })
+            .then(response => response.json())
+            .then(data => {
+                alert(data.message || "Booking Cancelled Successfully!");
+                
+                if (data.seatsReleased) {
+                    localStorage.setItem("releasedSeats", JSON.stringify(data.seatsReleased));
+                }
+
+                fetchTickets();
+            })
+            .catch(error => {
+                console.error("Error cancelling booking:", error);
+                alert("Failed to cancel booking. Please try again.");
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", fetchTickets);
+    </script>
+</body>
+</html>

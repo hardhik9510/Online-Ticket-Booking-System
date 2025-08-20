@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concerts | Online Ticket Booking</title>
+    <style>
+        /* Reset some default browser styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: url('https://images.unsplash.com/photo-1519999482648-25049ddd37b1') no-repeat center center fixed;
+            background-size: cover;
+            color: #333;
+            position: relative;
+        }
+
+        /* Adding background overlay */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: -1;
+        }
+
+        header {
+            background-color: rgba(40, 44, 52, 0.8);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2rem;
+        }
+
+        nav {
+            background-color: rgba(68, 68, 68, 0.8);
+            padding: 1rem;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 1rem;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ff9800;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 3%;
+            background-color: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            color: #333;
+        }
+
+        /* Concert Listing */
+        .concert-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .concert {
+            background-color: white;
+            width: 30%;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            text-align: center;
+            overflow: hidden;
+            transition: transform 0.3s;
+            margin: 7px;
+        }
+
+        .concert:hover {
+            transform: scale(1.05);
+        }
+
+        .concert img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .concert h3 {
+            font-size: 1.5rem;
+            margin: 1rem 0;
+            color: #333;
+        }
+
+        .concert p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .concert button {
+            padding: 0.8rem 2rem;
+            background-color: #ff9800;
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-bottom: 1rem;
+        }
+
+        .concert button:hover {
+            background-color: #e68900;
+        }
+
+        /* Footer */
+        footer {
+            background-color: rgba(40, 44, 52, 0.8);
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            margin-top: 2rem;
+        }
+
+        footer p {
+            font-size: 1rem;
+        }
+
+        /* Media Queries */
+        @media (max-width: 768px) {
+            .concert {
+                width: 45%;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .concert {
+                width: 100%;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Concerts</h1>
+    </header>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="movies.html">Movies</a>
+        <a href="travel.html">Travel</a>
+        <a href="concert.html">Concerts</a>
+        <a href="login.html">Login</a>
+    </nav>
+
+    <div class="container">
+        <h2>Upcoming Concerts</h2>
+
+        <div class="concert-list">
+            <div class="concert">
+                <img src="https://media.gettyimages.com/id/2150503965/photo/vancouver-british-columbia-diljit-dosanjh-kicks-off-his-dil-luminati-tour-at-bc-place-on.jpg?s=612x612&w=0&k=20&c=Tngzq0Xmdv3qzIIfdHsgEZGLwwqKSV3xt--Nq-1ntrM="
+                    alt="Concert 1">
+                <h3>Dil-Luminati Tour</h3>
+                <p>Experience the biggest rock festival in the city with top bands performing live.</p>
+                <button>Book Tickets</button>
+            </div>
+
+            <div class="concert">
+                <img src="https://wallpapercave.com/dwp1x/wp9103898.jpg" alt="Concert 2">
+                <h3>DSP concert</h3>
+                <p>Enjoy a soulful night of jazz with renowned musicians from around the world.</p>
+                <button>Book Tickets</button>
+            </div>
+
+            <div class="concert">
+                <img src="https://images.hdqwalls.com/wallpapers/bthumb/alan-walker-performing-live-5k-wp.jpg"
+                    alt="Concert 3">
+                <h3>Alan Walker</h3>
+                <p>Get ready for an electrifying performance by your favorite pop stars.</p>
+                <button>Book Tickets</button>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+
+</html>

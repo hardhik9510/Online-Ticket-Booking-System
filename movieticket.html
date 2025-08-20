@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Ticket Booking</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+        }
+        .screen {
+            width: 80%;
+            margin: 20px auto;
+            text-align: center;
+        }
+        .screen img {
+            width: 100%;
+            max-height: 150px;
+            object-fit: cover;
+        }
+        .seating-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .row {
+            display: flex;
+            justify-content: center;
+            margin: 5px 0;
+        }
+        .seat {
+            width: 30px;
+            height: 30px;
+            margin: 5px;
+            background: #ccc;
+            border-radius: 4px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        .seat.selected {
+            background: #6c6;
+        }
+        .seat.sold {
+            background: #f00;
+            cursor: not-allowed;
+        }
+        .legend {
+    display: flex;
+    justify-content: center;
+    margin: 10px 0;
+    gap: 20px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.legend-item .seat {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+}
+
+.legend-item .seat.available {
+    background: #ccc;
+}
+
+.legend-item .seat.selected {
+    background: #6c6;
+}
+
+.legend-item .seat.sold {
+    background: #f00;
+}
+
+    </style>
+</head>
+<body>
+    <h1>Book Your Movie Ticket</h1>
+    
+    <label for="movie">Select Movie:</label>
+    <select id="movie">
+        <option value="Avatar">Avatar</option>
+        <option value="Inception">Inception</option>
+        <option value="Interstellar">Interstellar</option>
+    </select>
+
+    <label for="date">Select Date:</label>
+    <input type="date" id="date" required>
+
+    <div class="screen">
+        <img src="https://via.placeholder.com/800x150" alt="Movie Screen">
+        <p>All eyes on this</p>
+    </div>
+    
+    <div class="seating-area" id="seatsContainer"></div>
+
+    <h3>Total: $<span id="total">0</span></h3>
+    <div class="legend">
+        <div class="legend-item">
+            <div class="seat available"></div> <span>Available</span>
+        </div>
+        <div class="legend-item">
+            <div class="seat selected"></div> <span>Selected</span>
+        </div>
+        <div class="legend-item">
+            <div class="seat sold"></div> <span>Sold</span>
+        </div>
+    </div>
+    
+    
+    <button onclick="proceedToPayment()">Proceed to Payment</button>
+    <br><br>
+    <a href="ticket-history.html">View Ticket History</a>
+    
+    <script>
+        
+        
+        const rows = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N"];
+        const cols = 20;
+        const seatPrice = 10;
+        const container = document.getElementById("seatsContainer");
+        const totalElement = document.getElementById("total");
+        let selectedSeats = [];
+        let bookedSeats = [];
+
+        // Load selected movie from localStorage
+        document.addEventListener("DOMContentLoaded", () => {
+            const selectedMovie = localStorage.getItem("selectedMovie");
+            const movieDropdown = document.getElementById("movie");
+
+            if (selectedMovie && movieDropdown) {
+                let found = false;
+
+                for (let option of movieDropdown.options) {
+                    if (option.value === selectedMovie) {
+                        option.selected = true;
+                        found = true;
+                        break;
+                    }
+                }
+
+                if (!found) {
+                    const newOption = document.createElement("option");
+                    newOption.value = selectedMovie;
+                    newOption.textContent = selectedMovie;
+                    newOption.selected = true;
+                    movieDropdown.appendChild(newOption);
+                }
+
+                fetchBookedSeats(); // Load seats based on movie selection
+            }
+        });
+
+        function createSeats() {
+            container.innerHTML = "";
+            rows.forEach(row => {
+                const rowDiv = document.createElement("div");
+                rowDiv.classList.add("row");
+                for (let i = 1; i <= cols; i++) {
+                    const seatId = `${row}${i}`;
+                    const seat = document.createElement("div");
+                    seat.classList.add("seat");
+                    seat.textContent = i;
+                    seat.dataset.seat = seatId;
+
+                    if (bookedSeats.includes(seatId)) {
+                        seat.classList.add("sold");
+                    } else {
+                        seat.addEventListener("click", toggleSeat);
+                    }
+
+                    rowDiv.appendChild(seat);
+                }
+                container.appendChild(rowDiv);
+            });
+        }
+
+        function fetchBookedSeats() {
+            const movieName = document.getElementById("movie").value;
+            const date = document.getElementById("date").value;
+
+            if (!date) {
+                bookedSeats = [];
+                createSeats();
+                return;
+            }
+
+            fetch(`http://localhost:5000/get-booked-seats?movieName=${encodeURIComponent(movieName)}&date=${date}`)
+            .then(response => response.json())
+            .then(data => {
+                bookedSeats = data.bookedSeats || []; // Default to empty array if no data
+                createSeats();
+            })
+            .catch(error => {
+                console.error("Error fetching booked seats:", error);
+                bookedSeats = [];
+                createSeats();
+            });
+        }
+
+        function toggleSeat(event) {
+            const seat = event.target;
+            const seatId = seat.dataset.seat;
+
+            if (seat.classList.contains("sold")) return;
+
+            if (selectedSeats.includes(seatId)) {
+                selectedSeats = selectedSeats.filter(s => s !== seatId);
+                seat.classList.remove("selected");
+            } else {
+                selectedSeats.push(seatId);
+                seat.classList.add("selected");
+            }
+            totalElement.textContent = selectedSeats.length * seatPrice;
+        }
+
+        function proceedToPayment() {
+            const movieName = document.getElementById("movie").value;
+            const date = document.getElementById("date").value;
+
+            if (!date) {
+                alert("Please select a date.");
+                return;
+            }
+
+            if (selectedSeats.length > 0) {
+                const bookingData = {
+                    seats: selectedSeats,
+                    amount: selectedSeats.length * seatPrice,
+                    movieName,
+                    date
+                };
+
+                fetch("http://localhost:5000/book-ticket", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(bookingData)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert("Tickets booked! Redirecting to payment.");
+                        window.location.href = "https://rzp.io/rzp/IVc3PFwX";
+                    } else {
+                        alert(data.message || "Booking failed. Try again.");
+                    }
+                    fetchBookedSeats();
+                })
+                .catch(error => console.error("Error:", error));
+            } else {
+                alert("Please select at least one seat.");
+            }
+        }
+
+        // Fetch booked seats when movie or date changes
+        document.getElementById("date").addEventListener("change", fetchBookedSeats);
+        document.getElementById("movie").addEventListener("change", fetchBookedSeats);
+        
+        // Generate seats on page load
+        document.addEventListener("DOMContentLoaded", () => {
+            createSeats();
+            fetchBookedSeats();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Ticket Booking System</title>
+    <style>
+        /* Reset some default browser styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background-color: #282c34;
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #bbb;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #444;
+            display: flex;
+            justify-content: space-around;
+            padding: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff9800;
+        }
+
+        /* Hero Section with Carousel */
+        .hero {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            text-align: center;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 0 0 1000px rgba(0, 0, 0, 0.5);
+        }
+
+        .carousel {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            display: flex;
+        }
+
+        .carousel img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            position: absolute;
+            transition: opacity 1.5s ease-in-out;
+        }
+
+        .carousel img.active {
+            opacity: 1;
+        }
+
+        .carousel img.inactive {
+            opacity: 0;
+        }
+
+        .hero-content {
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero-content button {
+            padding: 0.8rem 2rem;
+            font-size: 1.2rem;
+            background-color: #ff9800;
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .hero-content button:hover {
+            background-color: #e68900;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-top: 50px;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+
+        /* Category Cards */
+        .category {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .category div {
+            background-color: white;
+            border: 1px solid #ddd;
+            padding: 1rem;
+            width: 30%;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+
+        .category div:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .category div img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .category div h2 {
+            font-size: 1.7rem;
+            margin-top: 1rem;
+        }
+
+        .category div p {
+            font-size: 1rem;
+            margin: 1rem 0;
+            color: #666;
+        }
+
+        .category div button {
+            padding: 0.5rem 1.5rem;
+            background-color: #ff9800;
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .category div button:hover {
+            background-color: #e68900;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #282c34;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            margin-top: 2rem;
+        }
+
+        footer p {
+            font-size: 1rem;
+        }
+
+        /* Media Queries for Responsiveness */
+        @media (max-width: 768px) {
+            .category div {
+                width: 45%;
+            }
+
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+
+            nav a {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .category div {
+                width: 100%;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Welcome to Online Ticket Booking</h1>
+        <p>Your Ultimate Destination for Movies, Travel, Concerts, and More</p>
+    </header>
+
+    <nav>
+        <a href="movies.html">Movies</a>
+        <a href="travel.html">Travel</a>
+        <a href="concert.html">Concerts</a>
+        <a id="chan">Login</a>
+    </nav>
+
+    <div class="hero">
+        <div class="carousel">
+            <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8bW92aWV8ZW58MHx8MHx8fDA%3D"
+                alt="Slide 1" class="active">
+            <img src="https://plus.unsplash.com/premium_photo-1664362416374-4f734db57037?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dHJhdmVsfGVufDB8fDB8fHww"
+                alt="Slide 2" class="inactive">
+            <img src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGRpbGlqaXQlMjBjb25jZXJ0fGVufDB8fDB8fHww"
+                alt="Slide 3" class="inactive">
+        </div>
+        <div class="hero-content">
+            <h1>Book Your Tickets Instantly</h1>
+            <p>Explore an endless world of entertainment with just a click</p>
+            <button>Start Booking</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>Our Categories</h2>
+
+        <div class="category">
+            <div>
+                <img src="https://wallpaperaccess.com/full/37963.jpg" alt="Movies">
+                <h2>Movies</h2>
+                <p>Watch the latest blockbusters and all-time classics at your favorite theaters.</p>
+                <a href="movies.html"> <button>Book Now</button></a>
+            </div>
+            <div>
+                <img src="https://wallpaperaccess.com/thumb/775811.jpg" alt="Travel">
+                <h2>Travel</h2>
+                <p>Book tickets for flights, trains, and buses for your next adventure.</p>
+                <a href="travel.html"> <button>Book Now</button></a>
+            </div>
+            <div>
+                <img src="https://wallpaperaccess.com/thumb/3846470.jpg" alt="Concerts">
+                <h2>Concerts</h2>
+                <p>Catch live performances from your favorite artists and bands.</p>
+                <a href="concert.html"> <button>Book Now</button></a>
+            </div>
+        </div>
+    </div>
+
+
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel img');
+
+        setInterval(() => {
+            slides[currentSlide].classList.remove('active');
+            slides[currentSlide].classList.add('inactive');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.remove('inactive');
+            slides[currentSlide].classList.add('active');
+        }, 3000); // Change slide every 3 seconds
+        if (localStorage.getItem('username')) {
+            document.getElementById('chan').innerHTML = "Logout";
+
+        }
+        document.getElementById('chan').addEventListener("click", () => {
+            // console.log(document.getElementById('chan').innerHTML)
+            if (document.getElementById('chan').innerHTML === 'login') {
+                window.location.href = 'login.html';
+            }
+            else {
+                localStorage.clear();
+                window.location.href = 'login.html';
+            }
+        })
+        document.getElementById('mbk').addEventListener("click", () => {
+            window.location.href = 'movies.html';
+        })
+    </script>
+
+</body>
+
+</html>

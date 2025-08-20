@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Confirmation - BookIt</title>
+    <link rel="stylesheet" href="confirmation.css">
+
+    <!-- Include Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="navbar">
+            <h1>Book<span>It</span> - Confirmation</h1>
+        </header>
+
+        <div class="confirmation-wrapper">
+            <h2>Payment Confirmation</h2>
+            <p><strong>Payment ID:</strong> <span id="payment-id"></span></p>
+            <p><strong>Seats:</strong> <span id="seat-numbers"></span></p>
+            <p><strong>Total Amount:</strong> $<span id="total-amount"></span></p>
+            <p><strong>Date:</strong> <span id="booking-date"></span></p>
+        </div>
+
+        <footer class="footer">
+            <p>&copy; 2024 BookIt. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Retrieve data from localStorage and populate the summary
+            const seats = JSON.parse(localStorage.getItem('selectedSeats')) || [];
+            const totalPrice = localStorage.getItem('totalPrice') || 0;
+            
+            // Current date
+            const today = new Date();
+            const formattedDate = today.toISOString().split('T')[0]; // Format the date as YYYY-MM-DD
+            
+            // Populate the summary fields
+            document.getElementById('seat-numbers').innerText = seats.join(', ') || 'No seats selected';
+            document.getElementById('total-amount').innerText = totalPrice || '0.00';
+            document.getElementById('booking-date').innerText = formattedDate; // Set current date
+        });
+    
+        // Save confirmation data before form submission
+        const payButton = document.querySelector('.pay-button');
+        payButton.addEventListener('click', (event) => {
+            event.preventDefault(); // Prevent the form from submitting immediately
+            
+            const paymentId = 'PAYMENT_ID'; // Generate or retrieve a payment ID as needed
+    
+            // Store confirmation data
+            const confirmationData = {
+                paymentId: paymentId,
+                seats: JSON.parse(localStorage.getItem('selectedSeats')),
+                totalPrice: localStorage.getItem('totalPrice'),
+                bookingDate: new Date().toISOString().split('T')[0] // Store the current date
+            };
+    
+            // Save confirmation data to localStorage
+            localStorage.setItem('confirmationData', JSON.stringify(confirmationData));
+    
+            // Proceed with the payment process (you can add your payment logic here)
+            // After payment logic, redirect to confirmation.html
+            window.location.href = 'confirmation.html'; // Redirect to confirmation page
+        });
+        const firebaseConfig = {
+        apiKey: "YOUR_API_KEY",
+        authDomain: "ticket-ee68d.firebaseapp.com",
+        databaseURL: "https://ticket-ee68d-default-rtdb.firebaseio.com",
+        projectId: "ticket-ee68d",
+        storageBucket: "ticket-ee68d.appspot.com",
+        messagingSenderId: "388171034499",
+        appId: "YOUR_APP_ID"
+    };
+
+    // Initialize Firebase
+    const app = firebase.initializeApp(firebaseConfig);
+    const database = firebase.database();
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const confirmationData = JSON.parse(localStorage.getItem('confirmationData'));
+
+        console.log('Confirmation Data:', confirmationData); // Check if data is being retrieved
+
+        if (confirmationData) {
+            document.getElementById('payment-id').innerText = confirmationData.paymentId;
+            document.getElementById('seat-numbers').innerText = confirmationData.seats.join(', ');
+            document.getElementById('total-amount').innerText = confirmationData.totalPrice;
+            document.getElementById('booking-date').innerText = confirmationData.bookingDate;
+
+            // Save data to Firebase
+            saveConfirmationData(confirmationData);
+        } else {
+            console.log("No confirmation data found.");
+        }
+    });
+
+    function saveConfirmationData(data) {
+        const confirmationRef = database.ref('confirmations').push();
+        confirmationRef.set(data)
+            .then(() => {
+                console.log("Data saved successfully to Firebase");
+            })
+            .catch((error) => {
+                console.error("Error saving data to Firebase:", error);
+            });
+    }
+    </script>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - BookIt</title>
+    <link rel="stylesheet" href="payment.css">
+</head>
+<body>
+    <div class="container">
+        <header class="navbar">
+            <h1>Book<span>It</span> - Payment</h1>
+        </header>
+
+        <div class="payment-wrapper">
+            <div class="booking-summary">
+                <h2>Booking Summary</h2>
+                <p><strong>Service:</strong> Movie Ticket</p>
+                <p><strong>Date:</strong> <span id="booking-date"></span></p>
+                <p><strong>Seats:</strong> <span id="seat-numbers"></span></p>
+                <p><strong>Total Amount:</strong> $<span id="total-amount"></span></p>
+            </div>
+
+            <div class="payment-methods">
+                <h2>Select Payment Method</h2>
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="card">Card Payment</button>
+                    <button class="tab-btn" data-tab="upi">UPI Payment</button>
+                </div>
+
+                <div class="tab-content active" id="card">
+                    <form id="payment-form">
+                        <div class="input-group">
+                            <label for="card-name">Cardholder Name</label>
+                            <input type="text" id="card-name" name="card-name" placeholder="John Doe" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="card-number">Card Number</label>
+                            <input type="text" id="card-number" name="card-number" placeholder="1234 5678 9012 3456" required>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="expiry-date">Expiry Date</label>
+                                <input type="text" id="expiry-date" name="expiry-date" placeholder="MM/YY" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="cvv">CVV</label>
+                                <input type="password" id="cvv" name="cvv" placeholder="123" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="pay-button">Pay with Card</button>
+                    </form>
+                </div>
+
+                <div class="tab-content" id="upi">
+                    <form class="payment-form" action="#" method="POST">
+                        <div class="input-group">
+                            <label for="upi-id">UPI ID</label>
+                            <input type="text" id="upi-id" name="upi-id" placeholder="example@upi" required>
+                        </div>
+                        <button type="submit" class="pay-button">Pay with UPI</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>&copy; 2024 BookIt. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const seats = JSON.parse(localStorage.getItem('selectedSeats')) || [];
+            const totalPrice = localStorage.getItem('totalPrice') || 0;
+            const today = new Date().toISOString().split('T')[0];
+
+            document.getElementById('seat-numbers').innerText = seats.join(', ') || 'No seats selected';
+            document.getElementById('total-amount').innerText = totalPrice || '0.00';
+            document.getElementById('booking-date').innerText = today;
+        });
+
+        const paymentForm = document.getElementById('payment-form');
+        paymentForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const paymentId = 'PAY' + Math.floor(Math.random() * 1000000);
+            const seats = JSON.parse(localStorage.getItem('selectedSeats')) || [];
+            const totalPrice = localStorage.getItem('totalPrice') || 0;
+            const bookingDate = new Date().toISOString().split('T')[0];
+
+            // Logging values to console for debugging
+            console.log('Payment ID:', paymentId);
+            console.log('Seats:', seats);
+            console.log('Total Price:', totalPrice);
+            console.log('Booking Date:', bookingDate);
+
+            // Store confirmation data in local storage
+            const confirmationData = {
+                paymentId,
+                seats,
+                totalPrice,
+                bookingDate
+            };
+
+            localStorage.setItem('confirmationData', JSON.stringify(confirmationData));
+
+            // Navigate to confirmation page
+            window.location.href = 'confirmation.html';
+        });
+    </script>
+</body>
+</html>
